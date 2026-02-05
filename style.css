@@ -1,0 +1,907 @@
+:root {
+    --primary-color: #ffd700;
+    /* Gold */
+    --secondary-color: #ff4d4d;
+    /* Red */
+    --bg-dark: #0f0c29;
+    --bg-mid: #302b63;
+    --bg-light: #24243e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--bg-dark), var(--bg-mid), var(--bg-light));
+    height: 100vh;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.night-sky {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card Layout (Glassmorphism) */
+.card {
+    max-width: 380px;
+    margin: 40px auto;
+    padding: 30px 25px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fadeIn 1.5s ease-out;
+}
+
+/* 2026 Premium Gradient Style */
+.year {
+    font-size: 90px;
+    font-family: 'Dancing Script', cursive;
+    font-weight: bold;
+    background: linear-gradient(45deg, #FFD700, #FF9F00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+    margin: 10px 0;
+    line-height: 1.1;
+    animation: pulse 3s infinite alternate;
+}
+
+/* Typing Text Container */
+h2 {
+    font-size: 1.8rem;
+    /* Adjusted for card width */
+    color: #fff;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    font-family: 'Dancing Script', cursive;
+    min-height: 2.2rem;
+    /* Reserve space for typing */
+}
+
+/* App-style Pill Buttons */
+.btn {
+    border: 1px solid #ffd700;
+    padding: 10px 18px;
+    border-radius: 30px;
+    color: #ffd700;
+    background: transparent;
+    margin: 6px;
+    transition: all 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn:hover {
+    background: #ffd700;
+    color: #000;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.message-card p {
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+    color: #e0e0e0;
+}
+
+.sub-message {
+    font-style: italic;
+    color: var(--secondary-color) !important;
+    font-weight: bold;
+    font-size: 1.1rem !important;
+    margin-top: 1rem;
+    text-shadow: 0 0 5px rgba(255, 77, 77, 0.5);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+
+    50% {
+        transform: scale(1.05);
+        text-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 10px #ffee00;
+    }
+
+    100% {
+        transform: scale(1);
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Stars */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 1.5s infinite alternate;
+}
+
+/* Random positioning for stars (fixed distinct positions for CSS-only approach) */
+.star:nth-child(1) {
+    top: 10%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.star:nth-child(2) {
+    top: 20%;
+    left: 80%;
+    animation-delay: 0.2s;
+}
+
+.star:nth-child(3) {
+    top: 60%;
+    left: 10%;
+    animation-delay: 0.4s;
+}
+
+.star:nth-child(4) {
+    top: 40%;
+    left: 90%;
+    animation-delay: 0.6s;
+}
+
+.star:nth-child(5) {
+    top: 80%;
+    left: 30%;
+    animation-delay: 0.8s;
+}
+
+.star:nth-child(6) {
+    top: 15%;
+    left: 50%;
+    animation-delay: 1s;
+}
+
+.star:nth-child(7) {
+    top: 70%;
+    left: 70%;
+    animation-delay: 1.2s;
+}
+
+.star:nth-child(8) {
+    top: 90%;
+    left: 15%;
+    animation-delay: 1.4s;
+}
+
+.star:nth-child(9) {
+    top: 30%;
+    left: 40%;
+    animation-delay: 1.6s;
+}
+
+.star:nth-child(10) {
+    top: 50%;
+    left: 60%;
+    animation-delay: 1.8s;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+        box-shadow: 0 0 2px white;
+    }
+
+    to {
+        opacity: 1;
+        box-shadow: 0 0 5px white;
+    }
+}
+
+/* Pure CSS Fireworks - REMOVED TO USE JS CANVAS */
+/* We remove the old firework classes to rely on the Canvas one, but keep the stars */
+
+#fireworksCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* Behind content, over background */
+    pointer-events: none;
+}
+
+/* Mascot Section */
+.mascot-container {
+    margin: 0 auto 1.5rem auto;
+    /* Center horizontally */
+    width: 250px;
+    height: 250px;
+    position: relative;
+    z-index: 15;
+    animation: float 4s ease-in-out infinite;
+    /* Smoother floating */
+}
+
+.mascot-image {
+    width: 100%;
+    height: 100%;
+    /* Removed default border/bg since we now use a custom SVG */
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Lanterns */
+.lantern-container {
+    position: absolute;
+    top: -20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 5%;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.lantern {
+    position: relative;
+    width: 80px;
+    height: 100px;
+    background: radial-gradient(circle at 50% 30%, #ff5252, #b30000);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(255, 0, 0, 0.4), inset 0 5px 10px rgba(255, 255, 255, 0.2);
+    animation: swing 3s ease-in-out infinite alternate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ff0000;
+}
+
+.lantern::before,
+.lantern::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    border: 2px solid #ffd700;
+    height: 100%;
+    border-radius: 50%;
+    background: transparent;
+    opacity: 0.3;
+}
+
+.lantern::after {
+    width: 15px;
+}
+
+/* Tassels for Lanterns */
+.lantern-tassel {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 30px;
+    background: #ffd700;
+    box-shadow: 0 5px 10px rgba(255, 215, 0, 0.5);
+}
+
+.lantern-top,
+.lantern-bottom {
+    position: absolute;
+    width: 40px;
+    height: 12px;
+    background: linear-gradient(to right, #e6b800, #ffd700, #e6b800);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.lantern-top {
+    top: -6px;
+    border-radius: 4px 4px 0 0;
+}
+
+.lantern-bottom {
+    bottom: -6px;
+    border-radius: 0 0 4px 4px;
+}
+
+.lantern-rope {
+    position: absolute;
+    top: -60px;
+    width: 2px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, #ffd700);
+}
+
+.lantern-text {
+    font-family: 'Dancing Script', cursive;
+    color: #ffd700;
+    font-size: 1.8rem;
+    font-weight: bold;
+    z-index: 2;
+    text-shadow: 0 2px 2px rgba(0, 0, 0, 0.5);
+}
+
+.lantern:nth-child(2) {
+    animation-delay: 1s;
+}
+
+.lantern:nth-child(3) {
+    animation-delay: 2s;
+}
+
+@keyframes swing {
+    0% {
+        transform: rotate(-6deg);
+    }
+
+    100% {
+        transform: rotate(6deg);
+    }
+}
+
+/* Music Control - Top Right Corner */
+.music-btn {
+    position: fixed;
+    /* Fixed to screen */
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    /* Circular */
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #ffd700;
+    color: #ffd700;
+    padding: 0;
+    border-radius: 50%;
+    /* Circle */
+    cursor: pointer;
+    font-size: 1.5rem;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.music-btn:hover {
+    background: rgba(255, 215, 0, 0.3);
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+.music-btn.playing {
+    animation: musicPulse 2s infinite;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+    background: rgba(255, 215, 0, 0.2);
+}
+
+@keyframes musicPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+    }
+
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 15px rgba(255, 215, 0, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+    }
+}
+
+/* New Decoration Layout */
+.decor-center-top {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.banh-chung-svg {
+    filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.3));
+    animation: gentleFloat 3s ease-in-out infinite;
+    z-index: 20;
+}
+
+.cake-body {
+    transform-origin: center;
+    animation: cakeSquish 2s ease-in-out infinite alternate;
+}
+
+/* Modern Branch Style */
+.branch {
+    fill: none;
+    stroke: #c38b4a;
+    stroke-width: 2.5;
+    /* Slightly thicker for visibility */
+    opacity: 0.45;
+    /* Slightly more visible */
+    filter: blur(0.5px);
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw 4s ease forwards;
+}
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Particle Flower (Modern Dots) - Bigger Size Impact */
+.particle-flower {
+    animation: simplePulse 3s infinite alternate;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+}
+
+/* Flower Falling from Branch Effect */
+.flower-falling {
+    animation: branchFall 5s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes branchFall {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(20px, 150px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes simplePulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+}
+
+/* Update Branch Positioning for Global Effect */
+.branch-decoration {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 80vh;
+    /* Not full height, centered vertically */
+    width: 150px;
+    /* Constrained width to keep at edges */
+    z-index: 100;
+    /* Above card background? No, keep clear of text. */
+    pointer-events: none;
+    overflow: visible;
+}
+
+.branch-left {
+    left: 0;
+    /* Mirroring handled in SVG or transform */
+}
+
+.branch-right {
+    right: 0;
+}
+
+/* Mobile check - Keep them strictly on edges */
+@media (max-width: 768px) {
+    .branch-decoration {
+        width: 80px;
+        opacity: 0.4;
+    }
+}
+
+/* Animations */
+.branch-sway {
+    transform-origin: bottom center;
+    animation: swayBranch 5s ease-in-out infinite alternate;
+}
+
+.branch-sway-reverse {
+    transform-origin: bottom center;
+    animation: swayBranchReverse 5s ease-in-out infinite alternate;
+}
+
+.blossom {
+    animation: blossomPulse 3s ease-in-out infinite;
+    transform-origin: center;
+}
+
+/* Blooming Animation */
+.bloom-flower {
+    transform-origin: center;
+    animation: bloom 3s ease-out infinite alternate;
+}
+
+@keyframes bloom {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.9);
+        opacity: 0.9;
+    }
+}
+
+/* Falling Petals (Global) */
+.falling-petal {
+    position: absolute;
+    top: -20px;
+    border-radius: 50% 0 50% 50%;
+    animation: dropPetal linear infinite;
+    z-index: 1;
+}
+
+@keyframes dropPetal {
+    0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Dynamic Text & Wishes */
+.message-card p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #e0e0e0;
+    animation: fadeInUp 2s ease-out;
+}
+
+.wishes .btn {
+    animation: wishFloat 3s ease-in-out infinite;
+    background: rgba(255, 215, 0, 0.1);
+    /* Subtle background */
+}
+
+/* Stagger decorations */
+.wishes .btn:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.wishes .btn:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.wishes .btn:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.wishes .btn:nth-child(4) {
+    animation-delay: 1.5s;
+}
+
+@keyframes wishFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pulse for Submessage */
+.sub-message {
+    animation: pulseText 2s infinite alternate;
+}
+
+@keyframes pulseText {
+    from {
+        text-shadow: 0 0 5px rgba(255, 77, 77, 0.5);
+        transform: scale(1);
+    }
+
+    to {
+        text-shadow: 0 0 15px rgba(255, 77, 77, 1);
+        transform: scale(1.02);
+    }
+}
+
+/* Keyframes */
+@keyframes interactPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes gentleFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes cakeSquish {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.02);
+    }
+}
+
+@keyframes swayBranch {
+    0% {
+        transform: rotate(-3deg);
+    }
+
+    100% {
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes swayBranchReverse {
+    0% {
+        transform: rotate(3deg);
+    }
+
+    100% {
+        transform: rotate(-3deg);
+    }
+}
+
+@keyframes blossomPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* Responsive adjustment for branches */
+@media (max-width: 768px) {
+    .branch-decoration {
+        opacity: 0.3;
+        /* Fade out on mobile to see text */
+        transform: scale(0.6) translateY(-50%);
+    }
+
+    .branch-left {
+        left: -60px;
+    }
+
+    .branch-right {
+        right: -60px;
+    }
+}
+
+/* Snowfall Styles */
+#snow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1000;
+    /* Top layer */
+}
+
+.snow {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 5px white;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10px) translateX(0);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(100vh) translateX(20px);
+        opacity: 0.3;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    .wishes {
+        flex-direction: column;
+    }
+
+    .lantern {
+        width: 60px;
+        height: 80px;
+    }
+
+    .lantern-text {
+        font-size: 1.2rem;
+    }
+
+    .countdown-container {
+        gap: 10px;
+    }
+
+    .time-box {
+        min-width: 60px;
+        padding: 8px;
+    }
+
+    .time-box span:first-child {
+        font-size: 1.4rem;
+    }
+
+    .mascot-container {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* Welcome Overlay */
+#welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 12, 41, 0.95);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: opacity 0.8s ease;
+}
+
+.overlay-content {
+    text-align: center;
+    animation: fadeIn 1s ease-out;
+}
+
+.overlay-content h1 {
+    font-size: 6rem;
+    margin-bottom: 1rem;
+}
+
+.overlay-content p {
+    font-size: 1.5rem;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 2px;
+}
+
+.hand-icon {
+    font-size: 3rem;
+    margin-top: 20px;
+    animation: bounce 1s infinite;
+}
+
+.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
