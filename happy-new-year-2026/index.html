@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Năm Mới 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="night-sky">
+        <!-- Canvas Fireworks -->
+        <canvas id="fireworksCanvas"></canvas>
+
+        <!-- Music Control Icon Button (Global) -->
+        <button id="musicToggle" class="music-btn">🔊</button>
+
+        <!-- Stars background -->
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+
+        <!-- Lanterns -->
+        <div class="lantern-container">
+            <div class="lantern">
+                <div class="lantern-rope"></div>
+                <div class="lantern-top"></div>
+                <div class="lantern-bottom"></div>
+                <span class="lantern-text">Tết</span>
+            </div>
+            <div class="lantern">
+                <div class="lantern-rope"></div>
+                <div class="lantern-top"></div>
+                <div class="lantern-bottom"></div>
+                <span class="lantern-text">2026</span>
+            </div>
+            <div class="lantern">
+                <div class="lantern-rope"></div>
+                <div class="lantern-top"></div>
+                <div class="lantern-bottom"></div>
+                <span class="lantern-text">Vui</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <!-- Banh Chung (Floating Top Center) -->
+            <div class="decor-center-top">
+                <svg width="100" height="100" viewBox="0 0 120 120" class="banh-chung-svg">
+                    <g>
+                        <!-- Shadow -->
+                        <ellipse cx="60" cy="110" rx="40" ry="10" fill="rgba(0,0,0,0.3)" />
+                        <!-- Cake Body Animation Group -->
+                        <g class="cake-body">
+                            <!-- Leaf wrap -->
+                            <rect x="10" y="10" width="100" height="100" rx="15" fill="#2E7D32" stroke="#1B5E20"
+                                stroke-width="2" />
+                            <rect x="15" y="15" width="90" height="90" rx="10" fill="none" stroke="#43A047"
+                                stroke-width="2" opacity="0.5" />
+
+                            <!-- Bamboo strings (vertical/horizontal) -->
+                            <line x1="10" y1="40" x2="110" y2="40" stroke="#CDDC39" stroke-width="4"
+                                stroke-linecap="round" />
+                            <line x1="10" y1="80" x2="110" y2="80" stroke="#CDDC39" stroke-width="4"
+                                stroke-linecap="round" />
+                            <line x1="40" y1="10" x2="40" y2="110" stroke="#CDDC39" stroke-width="4"
+                                stroke-linecap="round" />
+                            <line x1="80" y1="10" x2="80" y2="110" stroke="#CDDC39" stroke-width="4"
+                                stroke-linecap="round" />
+
+                            <!-- Label -->
+                            <rect x="35" y="35" width="50" height="50" rx="5" fill="#CDDC39" stroke="#AFB42B"
+                                stroke-width="2" />
+                            <text x="60" y="68" font-family="'Dancing Script', cursive" font-size="28" fill="#D84315"
+                                text-anchor="middle" font-weight="bold">Tết</text>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Canh Dao (Peach Blossom) - STRICTLY LEFT EDGE -->
+            <div class="branch-decoration branch-left">
+                <svg width="100%" height="100%" viewBox="0 0 150 600" preserveAspectRatio="none"
+                    style="overflow: visible;">
+                    <g class="branch-sway">
+                        <!-- Main stem from bottom left upwards -->
+                        <path class="branch" d="M 0 600 Q 40 400 60 300 T 20 100" />
+                        <!-- Branching out -->
+                        <path class="branch" d="M 60 300 Q 80 250 100 200" />
+                        <path class="branch" d="M 40 450 Q 70 420 90 380" />
+                        <path class="branch" d="M 20 150 Q 50 120 70 80" />
+
+                        <!-- BIGGER Particle Flowers (Pink) -->
+                        <circle cx="20" cy="100" r="8" fill="#ff8fb1" class="particle-flower" />
+                        <circle cx="70" cy="80" r="6" fill="#ffc1e3" class="particle-flower" />
+                        <circle cx="100" cy="200" r="9" fill="#ff8fb1" class="particle-flower" />
+                        <circle cx="90" cy="380" r="7" fill="#ffd966" class="particle-flower" />
+                        <circle cx="60" cy="300" r="6" fill="#ff8fb1" class="particle-flower" />
+
+                        <!-- Falling Flowers -->
+                        <circle cx="100" cy="210" r="5" fill="#ff8fb1" class="flower-falling"
+                            style="animation-delay: 1s" />
+                        <circle cx="20" cy="110" r="4" fill="#ffc1e3" class="flower-falling"
+                            style="animation-delay: 3s" />
+
+                        <!-- Extra subtle particles -->
+                        <circle cx="40" cy="200" r="3" fill="#fff" opacity="0.6" class="particle-flower" />
+                        <circle cx="80" cy="300" r="3" fill="#fff" opacity="0.6" class="particle-flower" />
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Canh Mai (Apricot Blossom) - STRICTLY RIGHT EDGE -->
+            <div class="branch-decoration branch-right">
+                <svg width="100%" height="100%" viewBox="0 0 150 600" preserveAspectRatio="none"
+                    style="overflow: visible;">
+                    <g class="branch-sway-reverse">
+                        <!-- Main stem from bottom right upwards -->
+                        <path class="branch" d="M 150 600 Q 110 400 90 300 T 130 100" />
+                        <!-- Branching out -->
+                        <path class="branch" d="M 90 300 Q 70 250 50 200" />
+                        <path class="branch" d="M 110 450 Q 80 420 60 380" />
+                        <path class="branch" d="M 130 150 Q 100 120 80 80" />
+
+                        <!-- BIGGER Particle Flowers (Yellow) -->
+                        <circle cx="130" cy="100" r="8" fill="#ffd966" class="particle-flower" />
+                        <circle cx="80" cy="80" r="6" fill="#ffecb3" class="particle-flower" />
+                        <circle cx="50" cy="200" r="9" fill="#ffd966" class="particle-flower" />
+                        <circle cx="60" cy="380" r="7" fill="#ffc107" class="particle-flower" />
+                        <circle cx="90" cy="300" r="6" fill="#ffd966" class="particle-flower" />
+
+                        <!-- Falling Flowers -->
+                        <circle cx="50" cy="210" r="5" fill="#ffd966" class="flower-falling"
+                            style="animation-delay: 0.5s" />
+                        <circle cx="130" cy="110" r="4" fill="#ffecb3" class="flower-falling"
+                            style="animation-delay: 2.5s" />
+
+                        <!-- Extra particles -->
+                        <circle cx="110" cy="200" r="3" fill="#fff" opacity="0.6" class="particle-flower" />
+                        <circle cx="70" cy="300" r="3" fill="#fff" opacity="0.6" class="particle-flower" />
+                    </g>
+                </svg>
+            </div>
+
+            <!-- New 2026 Style -->
+            <div class="year">2026</div>
+
+            <!-- Typing Effect Text -->
+            <h2 id="type"></h2>
+
+            <!-- Mascot Section (Floating) -->
+            <div id="mascot" class="mascot-container">
+                <!-- Premium Animated Chibi Horse SVG -->
+                <svg viewBox="0 0 300 300" class="mascot-image" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Gradients -->
+                        <linearGradient id="bodyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" /> <!-- Gold -->
+                            <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" /> <!-- Orange -->
+                        </linearGradient>
+                        <linearGradient id="maneGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#FF4757;stop-opacity:1" />
+                        </linearGradient>
+                        <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+                            <stop offset="0%" style="stop-color:#FF9AA2;stop-opacity:0.8" />
+                            <stop offset="100%" style="stop-color:#FF9AA2;stop-opacity:0" />
+                        </radialGradient>
+                        <filter id="softGlow">
+                            <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
+                            <feMerge>
+                                <feMergeNode in="coloredBlur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- Background Glow Circle -->
+                    <circle cx="150" cy="150" r="110" fill="rgba(255, 215, 0, 0.15)" stroke="#FFD700" stroke-width="2"
+                        stroke-dasharray="10,5">
+                        <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150"
+                            dur="20s" repeatCount="indefinite" />
+                    </circle>
+
+                    <!-- Group: Entire Horse -->
+                    <g transform="translate(0, 10)">
+                        <!-- Tail -->
+                        <path d="M70 180 Q 50 160 60 200 Q 70 230 90 210" fill="url(#maneGradient)" stroke="#C0392B"
+                            stroke-width="2">
+                            <animateTransform attributeName="transform" type="rotate"
+                                values="0 70 200; 10 70 200; 0 70 200" dur="1s" repeatCount="indefinite" />
+                        </path>
+
+                        <!-- Body -->
+                        <path d="M100 150 Q 90 240 150 240 Q 210 240 200 150 Q 190 120 150 120 Q 110 120 100 150"
+                            fill="url(#bodyGradient)" stroke="#D35400" stroke-width="3" />
+
+                        <!-- White Belly Patch -->
+                        <ellipse cx="150" cy="200" rx="30" ry="25" fill="#FFF8E1" opacity="0.8" />
+
+                        <!-- Head -->
+                        <g transform="translate(150, 110)">
+                            <!-- Mane Back -->
+                            <path d="M-40 -40 Q 0 -80 40 -40 L 50 20 Q 0 10 -50 20 Z" fill="url(#maneGradient)"
+                                stroke="#C0392B" stroke-width="2" />
+
+                            <!-- Face Shape -->
+                            <path d="M-50 0 Q -55 -60 0 -60 Q 55 -60 50 0 Q 55 50 0 60 Q -55 50 -50 0"
+                                fill="url(#bodyGradient)" stroke="#D35400" stroke-width="3" />
+
+                            <!-- Ears -->
+                            <path d="M-30 -50 L -40 -80 L -10 -60 Z" fill="url(#bodyGradient)" stroke="#D35400"
+                                stroke-width="3" />
+                            <path d="M30 -50 L 40 -80 L 10 -60 Z" fill="url(#bodyGradient)" stroke="#D35400"
+                                stroke-width="3" />
+                            <path d="M-30 -50 L -35 -70 L -20 -60 Z" fill="#FFEAA7" />
+                            <path d="M30 -50 L 35 -70 L 20 -60 Z" fill="#FFEAA7" />
+
+                            <!-- Eyes (Blinking) -->
+                            <g>
+                                <ellipse cx="-20" cy="-5" rx="8" ry="10" fill="#2D3436" />
+                                <circle cx="-16" cy="-10" r="3" fill="white" />
+                                <animate attributeName="ry" values="10; 1; 10" keyTimes="0; 0.05; 0.1" dur="4s"
+                                    repeatCount="indefinite" />
+                            </g>
+                            <g>
+                                <ellipse cx="20" cy="-5" rx="8" ry="10" fill="#2D3436" />
+                                <circle cx="24" cy="-10" r="3" fill="white" />
+                                <animate attributeName="ry" values="10; 1; 10" keyTimes="0; 0.05; 0.1" dur="4s"
+                                    repeatCount="indefinite" />
+                            </g>
+
+                            <!-- Snout -->
+                            <ellipse cx="0" cy="30" rx="18" ry="12" fill="#FFEAA7" />
+                            <circle cx="-6" cy="30" r="2" fill="#D35400" opacity="0.6" />
+                            <circle cx="6" cy="30" r="2" fill="#D35400" opacity="0.6" />
+
+                            <!-- Cheeks -->
+                            <circle cx="-35" cy="15" r="8" fill="url(#cheekBlush)" />
+                            <circle cx="35" cy="15" r="8" fill="url(#cheekBlush)" />
+
+                            <!-- Front Mane/Hair -->
+                            <path d="M0 -60 Q 10 -40 20 -50 Q 0 -30 -20 -50 Q -10 -40 0 -60" fill="url(#maneGradient)"
+                                stroke="#C0392B" stroke-width="2" />
+
+                            <!-- Traditional Hat (Khan Dong) -->
+                            <path d="M-55 -30 Q 0 -70 55 -30 L 55 -50 Q 0 -90 -55 -50 Z" fill="#2C3E50" stroke="#F1C40F"
+                                stroke-width="2" />
+                            <path d="M-10 -72 Q 0 -65 10 -72" fill="none" stroke="#F1C40F" stroke-width="2" />
+                        </g>
+
+                        <!-- Arms holding Red Envelope -->
+                        <path d="M120 180 Q 110 210 140 210" fill="none" stroke="url(#bodyGradient)" stroke-width="15"
+                            stroke-linecap="round" />
+                        <path d="M180 180 Q 190 210 160 210" fill="none" stroke="url(#bodyGradient)" stroke-width="15"
+                            stroke-linecap="round" />
+
+                        <!-- Red Envelope -->
+                        <g transform="translate(130, 180) rotate(-10)">
+                            <rect x="0" y="0" width="40" height="50" rx="3" fill="#C0392B" stroke="#F1C40F"
+                                stroke-width="2" filter="url(#softGlow)" />
+                            <circle cx="20" cy="20" r="12" fill="none" stroke="#F1C40F" stroke-width="1" />
+                            <rect x="15" y="15" width="10" height="10" transform="rotate(45 20 20)" fill="#F1C40F" />
+                            <text x="20" y="45" font-family="Arial" font-size="8" fill="#F1C40F" text-anchor="middle"
+                                font-weight="bold">LỘC</text>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="message-card">
+                <!-- Wishes Buttons -->
+                <div class="wishes">
+                    <button class="btn">An Khang</button>
+                    <button class="btn">Thịnh Vượng</button>
+                    <button class="btn">Vạn Sự</button>
+                    <button class="btn">Như Ý</button>
+                </div>
+                <p class="sub-message">Tấn Tài Tấn Lộc - Mã Đáo Thành Công</p>
+            </div>
+
+            <audio id="bgMusic" loop>
+                <source src="happynewyear.mp3" type="audio/mp3">
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+            </audio>
+        </div>
+    </div>
+    <!-- Welcome Overlay for Autoplay Policy -->
+    <div id="welcome-overlay">
+        <div class="overlay-content">
+            <h1>2026</h1>
+            <p>Chạm bất kỳ đâu để bắt đầu</p>
+            <div class="hand-icon">👆</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
