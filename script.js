@@ -1109,7 +1109,16 @@ const WISHES = [
     'Một năm bình an, trọn vẹn yêu thương',
     'Lương tăng vùn vụt, thưởng Tết đầy tay'
 ];
-const LUCKY = ['20.000đ', '50.000đ', '100.000đ', '200.000đ', '500.000đ'];
+// Lộc ngẫu nhiên từ 5.000đ đến 50.000đ, làm tròn theo 1.000đ
+const LUCKY_MIN = 5000;
+const LUCKY_MAX = 50000;
+const LUCKY_STEP = 1000;
+const formatVND = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}đ`;
+
+function randomLucky() {
+    const steps = (LUCKY_MAX - LUCKY_MIN) / LUCKY_STEP;
+    return LUCKY_MIN + Math.floor(Math.random() * (steps + 1)) * LUCKY_STEP;
+}
 
 const lixiModal = document.getElementById('lixi-modal');
 const lixiEnvelope = lixiModal.querySelector('.lixi-envelope');
@@ -1120,7 +1129,7 @@ let lixiTimer = null;
 function openLixi() {
     if (lixiModal.classList.contains('show')) return;
     lixiWish.textContent = pick(WISHES);
-    lixiMoney.textContent = `🧧 Lộc: ${Math.random() < 0.05 ? '2.027.000đ 🎉' : pick(LUCKY)}`;
+    lixiMoney.textContent = `🧧 Lộc: ${formatVND(randomLucky())}`;
     lixiEnvelope.classList.remove('open');
     lixiModal.classList.add('show');
     clearTimeout(lixiTimer);
