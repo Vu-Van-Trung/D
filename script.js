@@ -48,6 +48,8 @@ const isSmall = window.innerWidth < 600;
 const rand = (a, b) => Math.random() * (b - a) + a;
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const TAU = Math.PI * 2;
+// Giá trị mặc định khi thiếu (thay cho toán tử ?? mà Safari iOS < 13.4 không hiểu)
+const def = (v, d) => (v === undefined || v === null ? d : v);
 
 // ==================== ÂM THANH PHÁO (tự tổng hợp bằng Web Audio) ====================
 const SFX = {
@@ -79,6 +81,23 @@ const SFX = {
             const amp = rand(0.3, 1) * (1 - pos / cd.length);
             for (let j = 0; j < 300; j++) cd[pos + j] += (Math.random() * 2 - 1) * amp * Math.exp(-j / 35);
         }
+    },
+
+    // iOS đời cũ: phải phát 1 đoạn im lặng ngay trong lần chạm đầu tiên mới "mở khóa" được âm thanh
+    unlock() {
+        if (!this.ctx) return;
+        try {
+            if (this.ctx.resume && this.ctx.state !== 'running') this.ctx.resume();
+            const s = this.ctx.createBufferSource();
+            s.buffer = this.ctx.createBuffer(1, 1, 22050);
+            s.connect(this.ctx.destination);
+            s.start(0);
+        } catch (e) { /* bỏ qua */ }
+    },
+
+    // Nối các nút âm thanh lần lượt. Không dùng a.connect(b).connect(c) vì Safari < 14.1 trả về undefined
+    wire(...nodes) {
+        for (let i = 0; i < nodes.length - 1; i++) nodes[i].connect(nodes[i + 1]);
     },
 
     ready() {
@@ -117,7 +136,7 @@ const SFX = {
         bp.frequency.setValueAtTime(500, t);
         bp.frequency.exponentialRampToValueAtTime(2200, t + 0.9);
         this.env(g, t, 0.1, 0.15, 0.85);
-        s.connect(bp).connect(g).connect(this.out(pan));
+        this.wire(s, bp, g, this.out(pan));
         s.start(t, rand(0, 1));
         s.stop(t + 1.05);
     },
@@ -140,7 +159,7 @@ const SFX = {
         lp.frequency.setValueAtTime(big ? 2400 : 1600, t);
         lp.frequency.exponentialRampToValueAtTime(90, t + 1.4);
         this.env(g, t, vol, 0.012, big ? 2.2 : 1.5);
-        s.connect(lp).connect(g).connect(o);
+        this.wire(s, lp, g, o);
         s.start(t, rand(0, 0.5));
         s.stop(t + 2.4);
 
@@ -150,7 +169,7 @@ const SFX = {
         osc.frequency.setValueAtTime(110, t);
         osc.frequency.exponentialRampToValueAtTime(35, t + 0.5);
         this.env(og, t, vol * 0.9, 0.01, 0.6);
-        osc.connect(og).connect(o);
+        this.wire(osc, og, o);
         osc.start(t);
         osc.stop(t + 0.65);
     },
@@ -166,7 +185,7 @@ const SFX = {
         hp.frequency.value = 1200;
         const g = this.ctx.createGain();
         g.gain.value = rand(0.25, 0.4);
-        s.connect(hp).connect(g).connect(this.out(pan));
+        this.wire(s, hp, g, this.out(pan));
         s.start(t);
     },
 
@@ -181,7 +200,7 @@ const SFX = {
         bp.frequency.value = rand(900, 2200);
         bp.Q.value = 0.8;
         this.env(g, t, rand(0.5, 0.9), 0.004, rand(0.06, 0.12));
-        s.connect(bp).connect(g).connect(this.out(pan));
+        this.wire(s, bp, g, this.out(pan));
         s.start(t, rand(0, 2));
         s.stop(t + 0.15);
     },
@@ -196,7 +215,7 @@ const SFX = {
         osc.frequency.setValueAtTime(160, t);
         osc.frequency.exponentialRampToValueAtTime(50, t + 0.18);
         this.env(g, t, 0.8, 0.005, 0.28);
-        osc.connect(g).connect(this.master);
+        this.wire(osc, g, this.master);
         osc.start(t);
         osc.stop(t + 0.3);
     },
@@ -215,7 +234,7 @@ const SFX = {
             bp.frequency.setValueAtTime(rand(900, 1400), t);
             bp.frequency.linearRampToValueAtTime(rand(500, 800), t + 0.4);
             this.env(g, t, 0.09, 0.06, 0.35);
-            s.connect(bp).connect(g).connect(this.master);
+            this.wire(s, bp, g, this.master);
             s.start(t, rand(0, 2));
             s.stop(t + 0.45);
         }
@@ -231,7 +250,7 @@ const SFX = {
         osc.frequency.setValueAtTime(140, t);
         osc.frequency.exponentialRampToValueAtTime(55, t + 0.15);
         this.env(g, t, 0.7, 0.004, 0.2);
-        osc.connect(g).connect(this.master);
+        this.wire(osc, g, this.master);
         osc.start(t);
         osc.stop(t + 0.25);
         const s = this.noiseSrc();
@@ -240,7 +259,7 @@ const SFX = {
         lp.type = 'lowpass';
         lp.frequency.value = 900;
         this.env(g2, t, 0.35, 0.003, 0.08);
-        s.connect(lp).connect(g2).connect(this.master);
+        this.wire(s, lp, g2, this.master);
         s.start(t, rand(0, 2));
         s.stop(t + 0.1);
     },
@@ -256,7 +275,7 @@ const SFX = {
             o.type = 'triangle';
             o.frequency.value = f;
             this.env(g, t, 0.22, 0.01, 0.9);
-            o.connect(g).connect(this.master);
+            this.wire(o, g, this.master);
             o.start(t);
             o.stop(t + 1);
         });
@@ -265,7 +284,19 @@ const SFX = {
 
 // ==================== CANVAS LAYERS ====================
 // bg: pháo hoa sau thẻ | fx: pháo chữ + tia lấp lánh trên cùng | confettiLayer: hoa mai/đào, xu vàng, giấy màu
-const DPR = Math.min(window.devicePixelRatio || 1, 2);
+// Mức hiệu ứng: 2 = đầy đủ, 1 = giảm, 0 = tiết kiệm (máy yếu / điện thoại đời cũ).
+// Máy báo ít RAM/ít nhân hoặc bật "Tiết kiệm dữ liệu" thì bắt đầu từ mức 1; sau đó tự đo FPS để giảm tiếp.
+const QUALITY = { level: 2, particles: 1 };
+(function guessQuality() {
+    const nav = window.navigator || {};
+    const weak = (nav.deviceMemory && nav.deviceMemory <= 2) ||
+        (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2) ||
+        (nav.connection && nav.connection.saveData);
+    if (weak) QUALITY.level = 1;
+})();
+const DPR_MAX = Math.min(window.devicePixelRatio || 1, 2);
+const dprFor = (level) => (level === 2 ? DPR_MAX : level === 1 ? Math.min(DPR_MAX, 1.5) : 1);
+let DPR = dprFor(QUALITY.level);
 let W = window.innerWidth;
 let H = window.innerHeight;
 const panOf = (x) => (x / W) * 1.6 - 0.8;
@@ -287,6 +318,18 @@ class Layer {
 
     add(item) {
         this.items.push(item);
+    }
+
+    // Chỉ cập nhật chuyển động, không vẽ: dùng khi máy chậm cần "đuổi kịp" thời gian thật
+    step() {
+        const items = this.items;
+        let w = 0;
+        for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            it.update(this);
+            if (!it.dead) items[w++] = it;
+        }
+        items.length = w;
     }
 
     frame() {
@@ -326,12 +369,20 @@ const bg = new Layer(document.getElementById('fireworksCanvas'), 'fade');
 const fx = new Layer(document.getElementById('fxCanvas'), 'fade');
 const confettiLayer = new Layer(document.getElementById('confettiCanvas'), 'clear');
 
-window.addEventListener('resize', () => {
+function resizeLayers() {
     W = window.innerWidth;
     H = window.innerHeight;
     bg.resize();
     fx.resize();
     confettiLayer.resize();
+}
+// Trên điện thoại, thanh địa chỉ ẩn/hiện khi cuộn cũng gây 'resize' -> gom lại, chỉ vẽ lại canvas khi đã dừng
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+        if (window.innerWidth !== W || window.innerHeight !== H) resizeLayers();
+    }, 150);
 });
 
 // ==================== SPRITES (vẽ sẵn 1 lần cho nhẹ máy) ====================
@@ -434,14 +485,14 @@ class Spark {
         this.vy = vy;
         this.color = o.color || '#fff';
         this.life = 1;
-        this.decay = o.decay ?? rand(0.008, 0.02);
-        this.friction = o.friction ?? 0.965;
-        this.gravity = o.gravity ?? 0.05;
-        this.size = o.size ?? 2;
+        this.decay = def(o.decay, rand(0.008, 0.02));
+        this.friction = def(o.friction, 0.965);
+        this.gravity = def(o.gravity, 0.05);
+        this.size = def(o.size, 2);
         this.twinkle = o.twinkle || false;
         this.trail = o.trail || null;        // màu vệt tia (pháo cây dừa)
         this.onSplit = o.onSplit || null;    // pháo tách nhánh
-        this.splitAt = o.splitAt ?? 0.55;
+        this.splitAt = def(o.splitAt, 0.55);
     }
 
     update(layer) {
@@ -702,7 +753,11 @@ function sphere(speed) {
 }
 
 function burst(layer, x, y, shape = pick(SHAPES), hue = rand(0, 360)) {
-    const add = (vx, vy, o) => layer.add(new Spark(x, y, vx, vy, o));
+    const q = QUALITY.particles;
+    const add = (vx, vy, o) => {
+        if (q < 1 && Math.random() > q) return; // máy yếu: bỏ bớt hạt
+        layer.add(new Spark(x, y, vx, vy, o));
+    };
     layer.add(new Flash(x, y, hue, shape === 'willow' ? 130 : 95));
     const sp = rand(4.5, 6.5);
 
@@ -800,9 +855,9 @@ function burst(layer, x, y, shape = pick(SHAPES), hue = rand(0, 360)) {
 }
 
 function launchFirework(x, y, shape) {
-    if (bg.items.length > 3500) return; // giới hạn để máy yếu không giật
-    const fx0 = x ?? rand(W * 0.08, W * 0.92);
-    const fy0 = y ?? rand(H * 0.1, H * 0.5);
+    if (bg.items.length > 3500 * QUALITY.particles) return; // giới hạn để máy yếu không giật
+    const fx0 = def(x, rand(W * 0.08, W * 0.92));
+    const fy0 = def(y, rand(H * 0.1, H * 0.5));
     bg.add(new Rocket(fx0, fy0, (l, ex, ey) => burst(l, ex, ey, shape)));
 }
 
@@ -873,7 +928,7 @@ function textFirework(text, cy = H * 0.3) {
     o.fillText(text, 10, off.height / 2);
 
     const data = o.getImageData(0, 0, off.width, off.height).data;
-    const step = Math.max(4, Math.round(fontSize / 34));
+    const step = Math.max(4, Math.round(fontSize / 34)) + (2 - QUALITY.level); // máy yếu: ít điểm hơn
     const cx = W / 2;
     const left = cx - off.width / 2;
     const top = cy - off.height / 2;
@@ -901,20 +956,23 @@ function launchTextFirework(text, cy = H * 0.3) {
 
 // ==================== PHÁO GIẤY & XU VÀNG ====================
 function confettiCannons() {
-    for (let i = 0; i < 160; i++) {
+    const q = QUALITY.particles;
+    for (let i = 0; i < 160 * q; i++) {
         confettiLayer.add(new Confetti(0, H, rand(4, 16), rand(-22, -10)));
         confettiLayer.add(new Confetti(W, H, -rand(4, 16), rand(-22, -10)));
     }
-    for (let i = 0; i < 120; i++) {
+    for (let i = 0; i < 120 * q; i++) {
         confettiLayer.add(new Confetti(rand(0, W), rand(-200, -10), rand(-1, 1), rand(0, 2)));
     }
 }
 
 function coinBurst(x, y, n) {
+    n = Math.ceil(n * QUALITY.particles);
     for (let i = 0; i < n; i++) confettiLayer.add(new Coin(x, y, rand(-7, 7), rand(-15, -6)));
 }
 
 function coinRain(n) {
+    n = Math.ceil(n * QUALITY.particles);
     for (let i = 0; i < n; i++) confettiLayer.add(new Coin(rand(0, W), rand(-H * 0.6, -20), rand(-0.5, 0.5), rand(0, 2)));
 }
 
@@ -930,15 +988,73 @@ function sparkleAt(x, y, n = 24) {
 let fireworkRate = 0.015; // Trước Giao Thừa: pháo thưa
 let finaleUntil = 0;      // Thời điểm kết thúc màn pháo hoa lớn
 
-function animate() {
-    requestAnimationFrame(animate);
-    const inFinale = Date.now() < finaleUntil;
-    const rate = inFinale ? 0.09 : fireworkRate;
-    if (Math.random() < rate) launchFirework();
+// Chuyển động luôn tính theo 60 bước/giây: màn 90/120/144Hz không bị nhanh gấp đôi,
+// máy chậm (30fps) thì tính 2 bước rồi mới vẽ 1 lần -> pháo vẫn bay đúng tốc độ.
+const STEP_MS = 1000 / 60;
+let lastFrame = 0;
+let stepAcc = 0;
 
+function logicStep() {
+    const inFinale = Date.now() < finaleUntil;
+    const rate = inFinale ? 0.09 * (0.5 + QUALITY.particles / 2) : fireworkRate;
+    if (Math.random() < rate) launchFirework();
+}
+
+function animate(now) {
+    requestAnimationFrame(animate);
+    now = now || performance.now();
+    let dt = lastFrame ? now - lastFrame : STEP_MS;
+    lastFrame = now;
+    if (dt > 250) dt = STEP_MS; // vừa quay lại từ tab ẩn: không tua nhanh
+    stepAcc += dt;
+    if (stepAcc < STEP_MS - 1) return; // màn tần số cao: bỏ qua khung này
+    const steps = Math.min(3, Math.max(1, Math.floor((stepAcc + 1) / STEP_MS)));
+    stepAcc -= steps * STEP_MS;
+    if (stepAcc > STEP_MS * 3 || stepAcc < -STEP_MS / 2) stepAcc = 0;
+
+    for (let i = 1; i < steps; i++) {
+        logicStep();
+        bg.step();
+        fx.step();
+        confettiLayer.step();
+    }
+    logicStep();
     bg.frame();
     fx.frame();
     confettiLayer.frame();
+    watchFps(now, dt);
+}
+
+// Đo FPS mỗi 2 giây; chậm liên tục thì giảm mức hiệu ứng (chỉ giảm, không tăng lại để khỏi chập chờn)
+const fpsMon = { start: 0, frames: 0, slow: 0, since: performance.now() + 3000 };
+function watchFps(now, dt) {
+    if (document.hidden || now < fpsMon.since || QUALITY.level === 0) return;
+    if (!fpsMon.start) fpsMon.start = now;
+    fpsMon.frames++;
+    const span = now - fpsMon.start;
+    if (span < 2000) return;
+    const fps = (fpsMon.frames * 1000) / span;
+    fpsMon.start = now;
+    fpsMon.frames = 0;
+    fpsMon.slow = fps < 42 ? fpsMon.slow + 1 : 0;
+    if (fpsMon.slow >= 2) {
+        fpsMon.slow = 0;
+        setQuality(QUALITY.level - 1);
+    }
+}
+
+function setQuality(level) {
+    level = Math.max(0, Math.min(2, level));
+    QUALITY.level = level;
+    QUALITY.particles = [0.4, 0.65, 1][level];
+    document.documentElement.classList.toggle('fx-lite', level < 2);
+    document.documentElement.classList.toggle('fx-min', level === 0);
+    const d = dprFor(level);
+    if (d !== DPR) {
+        DPR = d;
+        resizeLayers();
+    }
+    console.info(`[Hiệu ứng] mức ${level} (0 = tiết kiệm, 2 = đầy đủ)`);
 }
 
 // ==================== BẦU TRỜI: SAO, CỰC QUANG, ĐÈN TRỜI, SAO BĂNG ====================
@@ -951,7 +1067,7 @@ function createStarfield() {
     starfieldEl = document.createElement('div');
     starfieldEl.id = 'starfield';
     const tints = ['#ffffff', '#ffffff', '#ffffff', '#ffe9a8', '#cfe6ff'];
-    const n = isSmall ? 70 : 140;
+    const n = Math.round((isSmall ? 70 : 140) * QUALITY.particles);
     let html = '';
     for (let i = 0; i < n; i++) {
         const big = Math.random() < 0.07;
@@ -1167,14 +1283,23 @@ function logLixi(amount, wish, source) {
     };
     console.info(`[Lì xì] ${viewerName || 'Khách'} mở lần ${count} (${source}): ${formatVND(amount)}`, entry);
     if (!LIXI_LOG_URL) return;
+    const body = JSON.stringify(entry);
     // text/plain + no-cors: gửi thẳng tới Apps Script, không bị chặn CORS
-    fetch(LIXI_LOG_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        keepalive: true,
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(entry)
-    }).catch((err) => console.warn('[Lì xì] Không gửi được log:', err));
+    if (window.fetch) {
+        fetch(LIXI_LOG_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            keepalive: true,
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body
+        }).catch((err) => console.warn('[Lì xì] Không gửi được log:', err));
+    } else {
+        // Trình duyệt rất cũ chưa có fetch
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', LIXI_LOG_URL, true);
+        xhr.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+        xhr.send(body);
+    }
 }
 
 function openLixi(source = 'khác') {
@@ -1183,7 +1308,7 @@ function openLixi(source = 'khác') {
     const amount = randomLucky();
     lixiWish.textContent = wish;
     lixiMoney.textContent = `🧧 Lộc: ${formatVND(amount)}`;
-    logLixi(amount, wish, source);
+    try { logLixi(amount, wish, source); } catch (e) { /* lỗi log không được chặn việc mở lì xì */ }
     lixiEnvelope.classList.remove('open');
     lixiModal.classList.add('show');
     clearTimeout(lixiTimer);
@@ -1272,12 +1397,20 @@ function setSound(on) {
     SFX.on = on;
     if (on) {
         SFX.init();
-        if (SFX.ctx && SFX.ctx.state !== 'running') SFX.ctx.resume();
-        audio.play().catch((e) => console.log('Playback failed:', e));
+        SFX.unlock();
+        playMusic();
     } else {
         audio.pause();
     }
     updateMusicUI();
+}
+
+// audio.play() trên trình duyệt rất cũ không trả về Promise -> kiểm tra trước khi .catch
+function playMusic() {
+    try {
+        const p = audio.play();
+        if (p && p.catch) p.catch((e) => console.log('Playback failed:', e));
+    } catch (e) { /* bỏ qua */ }
 }
 
 function updateMusicUI() {
@@ -1459,7 +1592,7 @@ function celebrate() {
     if (overlayTimer) overlayTimer.textContent = 'Chúc Mừng Năm Mới!';
 
     if (started) startTyping(TEXT_NEW_YEAR);
-    if (soundOn) audio.play().catch(() => {});
+    if (soundOn) playMusic();
 
     fireworkRate = 0.035;
     if (isLive) {
@@ -1669,7 +1802,7 @@ function createSnow() {
     snowContainer.id = 'snow-container';
     document.body.appendChild(snowContainer);
 
-    const snowCount = isSmall ? 30 : 50;
+    const snowCount = Math.round((isSmall ? 30 : 50) * QUALITY.particles);
     for (let i = 0; i < snowCount; i++) {
         const snow = document.createElement('div');
         snow.className = 'snow';
@@ -1685,11 +1818,24 @@ function createSnow() {
 }
 
 // ==================== KHỞI ĐỘNG ====================
+// Safari < 14.1 chưa hỗ trợ "gap" cho flexbox -> thêm class để CSS dùng margin thay thế
+(function detectFlexGap() {
+    const d = document.createElement('div');
+    d.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
+    d.appendChild(document.createElement('div'));
+    d.appendChild(document.createElement('div'));
+    document.body.appendChild(d);
+    const ok = d.scrollHeight === 1;
+    document.body.removeChild(d);
+    if (!ok) document.documentElement.classList.add('no-flexgap');
+})();
+setQuality(QUALITY.level);
+
 createStarfield();
 createSnow();
 createSkyLanterns();
 createFirecrackers();
-for (let i = 0; i < (isSmall ? 14 : 26); i++) confettiLayer.add(new Blossom());
+for (let i = 0; i < (isSmall ? 14 : 26) * QUALITY.particles; i++) confettiLayer.add(new Blossom());
 setTimeout(shootingStar, 1500);
 
 renderCalendar();

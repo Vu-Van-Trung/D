@@ -3,9 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f0c29">
+    <meta name="format-detection" content="telephone=no">
     <title>Countdown Tết Đinh Mùi 2027</title>
-    <link rel="stylesheet" href="style.css?v=2027.3">
+    <link rel="stylesheet" href="style.css?v=2027.4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -19,7 +21,7 @@
         <canvas id="fireworksCanvas"></canvas>
 
         <!-- Music Control Icon Button (Global) -->
-        <button id="musicToggle" class="music-btn">🔇</button>
+        <button id="musicToggle" class="music-btn" type="button" aria-label="Bật/tắt nhạc">🔇</button>
 
         <!-- Stars background -->
         <div class="star"></div>
@@ -333,6 +335,9 @@
                 <div class="lc-note" id="lcNote"></div>
             </div>
         </aside>
+
+        <!-- Xin chữ ông đồ: máy tính/iPad ngang nổi ở góc phải, điện thoại nằm ngay dưới lịch -->
+        <button type="button" class="xin-chu-btn" id="xinChuBtn">🖌️ Xin chữ</button>
     </div>
 
     <!-- Lớp hiệu ứng phía trên: pháo hoa chữ, tia lấp lánh, pháo giấy -->
@@ -360,9 +365,6 @@
         </div>
         <button class="btn lixi-close">Nhận lộc 🧧</button>
     </div>
-
-    <!-- Xin chữ ông đồ -->
-    <button type="button" class="xin-chu-btn" id="xinChuBtn">🖌️ Xin chữ</button>
 
     <div id="thuphap-modal">
         <p class="tp-caption">Ông đồ tặng bạn chữ đầu năm</p>
@@ -408,9 +410,9 @@
             <div class="hand-icon">👆</div>
         </div>
     </div>
-    <script src="lunar.js?v=2027.3"></script>
+    <script src="lunar.js?v=2027.4"></script>
     <!-- Đổi số ?v= mỗi lần cập nhật CSS/JS để trình duyệt không dùng file cũ trong cache -->
-    <script src="script.js?v=2027.3"></script>
+    <script src="script.js?v=2027.4"></script>
 </body>
 
 </html>

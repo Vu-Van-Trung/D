@@ -14,13 +14,20 @@
     box-sizing: border-box;
 }
 
+/* Màu nền cho vùng kéo quá đà (iOS) và phía sau lớp nền chuyển màu */
+html {
+    background-color: var(--bg-dark);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
     font-family: 'Montserrat', sans-serif;
     overflow-x: hidden;
     overflow-y: auto;
-    background: linear-gradient(135deg, var(--bg-dark), var(--bg-mid), var(--bg-light));
-    background-attachment: fixed;
     min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation; /* bỏ độ trễ chạm 300ms trên trình duyệt cũ */
     color: #fff;
     display: flex;
     justify-content: center;
@@ -35,6 +42,21 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+/* Nền trời đêm là một lớp cố định riêng: thay cho background-attachment: fixed
+   (iOS Safari không hỗ trợ, Android thì làm cuộn trang giật) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(135deg, var(--bg-dark), var(--bg-mid), var(--bg-light));
 }
 
 /* Card Layout (Glassmorphism) */
@@ -420,6 +442,7 @@ h2 {
     cursor: pointer;
     font-size: 1.5rem;
     backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
     transition: all 0.3s ease;
     z-index: 1000;
     display: flex;
@@ -1011,7 +1034,10 @@ h2 {
 /* ===== 10 GIÂY CUỐI + KHOẢNH KHẮC GIAO THỪA ===== */
 #final-countdown {
     position: fixed;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     z-index: 10000;
     display: flex;
     flex-direction: column;
@@ -1032,6 +1058,7 @@ h2 {
 #final-number {
     font-family: 'Montserrat', sans-serif;
     font-weight: 600;
+    font-size: 45vw; /* dự phòng cho trình duyệt cũ */
     font-size: min(45vw, 20rem);
     line-height: 1;
     background: linear-gradient(45deg, #FFD700, #FF9F00);
@@ -1078,12 +1105,14 @@ h2 {
 
 #final-countdown.celebrate #final-number {
     font-family: 'Dancing Script', cursive;
+    font-size: 38vw; /* dự phòng cho trình duyệt cũ */
     font-size: min(38vw, 16rem);
     animation: yearReveal 1.2s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
 }
 
 #final-countdown.celebrate #final-sub {
     font-family: 'Dancing Script', cursive;
+    font-size: 10vw; /* dự phòng cho trình duyệt cũ */
     font-size: min(10vw, 3.5rem);
     letter-spacing: 2px;
     text-transform: none;
@@ -1177,7 +1206,10 @@ body.new-year .year {
 /* Chớp sáng lúc Giao Thừa */
 #screen-flash {
     position: fixed;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     background: radial-gradient(circle, #fff8dc, rgba(255, 215, 0, 0.6));
     opacity: 0;
     pointer-events: none;
@@ -1209,8 +1241,11 @@ body.new-year .year {
     position: absolute;
     top: 50%;
     left: 50%;
+    width: 60vw; /* dự phòng cho trình duyệt cũ */
     width: min(60vw, 26rem);
+    height: 60vw; /* dự phòng cho trình duyệt cũ */
     height: min(60vw, 26rem);
+    margin: -30vw 0 0 -30vw; /* dự phòng cho trình duyệt cũ */
     margin: calc(min(60vw, 26rem) / -2) 0 0 calc(min(60vw, 26rem) / -2);
     border-radius: 50%;
     border: 3px solid rgba(255, 215, 0, 0.8);
@@ -1239,7 +1274,10 @@ body.final-minute .time-box {
 /* Đèn trời bay lên */
 #sky-lanterns {
     position: fixed;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     pointer-events: none;
     overflow: hidden;
     z-index: 2;
@@ -1340,7 +1378,10 @@ body.final-minute .time-box {
 /* Bầu trời sao có chiều sâu + cực quang mờ */
 #aurora {
     position: fixed;
-    inset: -20%;
+    top: -20%;
+    right: -20%;
+    bottom: -20%;
+    left: -20%;
     z-index: 0;
     pointer-events: none;
     background:
@@ -1358,7 +1399,10 @@ body.final-minute .time-box {
 
 #starfield {
     position: fixed;
-    inset: -20px;
+    top: -20px;
+    right: -20px;
+    bottom: -20px;
+    left: -20px;
     z-index: 0;
     pointer-events: none;
     transition: transform 0.4s ease-out;
@@ -1406,7 +1450,10 @@ body.final-minute .time-box {
 
 .card-glare {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     border-radius: inherit;
     pointer-events: none;
     background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.12), transparent 55%);
@@ -1432,7 +1479,10 @@ body.final-minute .time-box {
 
 .time-box .num i.out {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     animation: numOut 0.45s ease-in forwards;
 }
 
@@ -1498,7 +1548,10 @@ body.final-minute .time-box {
 .yp-fill::after {
     content: '';
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
     transform: translateX(-100%);
     animation: ypShine 2.5s ease-in-out infinite;
@@ -1684,7 +1737,10 @@ body.final-minute .time-box {
 /* Hộp lì xì mở ra */
 #lixi-modal {
     position: fixed;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     z-index: 9500;
     display: flex;
     flex-direction: column;
@@ -2058,7 +2114,10 @@ body.final-minute .time-box {
 /* Cuộn giấy thư pháp */
 #thuphap-modal {
     position: fixed;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     z-index: 9500;
     display: flex;
     flex-direction: column;
@@ -2094,6 +2153,7 @@ body.final-minute .time-box {
     position: relative;
     z-index: 2;
     width: 306px;
+    width: calc(306px * var(--tp, 1));
     height: 18px;
     border-radius: 9px;
     background: linear-gradient(#a0672f, #5d3214 55%, #2e1608);
@@ -2116,6 +2176,8 @@ body.final-minute .time-box {
 .scroll-paper {
     width: 270px;
     height: 360px;
+    width: calc(270px * var(--tp, 1));
+    height: calc(360px * var(--tp, 1));
     max-height: 0;
     overflow: hidden;
     background:
@@ -2128,12 +2190,15 @@ body.final-minute .time-box {
 
 .scroll.unrolled .scroll-paper {
     max-height: 360px;
+    max-height: calc(360px * var(--tp, 1));
 }
 
 .tp-svg {
     display: block;
     width: 270px;
     height: 360px;
+    width: calc(270px * var(--tp, 1));
+    height: calc(360px * var(--tp, 1));
 }
 
 .tp-top {
@@ -2241,4 +2306,178 @@ body.final-minute .time-box {
 
 .lc-canchi span {
     display: block;
+}
+
+/* =====================================================
+   TƯƠNG THÍCH MỌI THIẾT BỊ: điện thoại đời cũ, iPad, máy tính
+   ===================================================== */
+
+/* iOS đời cũ chỉ phát sự kiện chạm trên phần tử "bấm được":
+   cursor: pointer giúp chạm lên bầu trời vẫn bắn pháo hoa (chỉ áp dụng cho màn cảm ứng) */
+@media (hover: none) {
+    body {
+        cursor: pointer;
+    }
+}
+
+/* iPhone tai thỏ / Dynamic Island / thanh Home: giữ các nút trong vùng an toàn */
+.night-sky {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+}
+
+.music-btn {
+    top: max(20px, env(safe-area-inset-top));
+    right: max(20px, env(safe-area-inset-right));
+}
+
+.xin-chu-btn {
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+.lunar-cal {
+    left: max(24px, env(safe-area-inset-left));
+    bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+/* Điện thoại, iPad dọc: nút Xin chữ nằm ngay dưới lịch thay vì nổi đè lên nội dung */
+@media (max-width: 900px) {
+    .lunar-cal {
+        left: auto;
+        bottom: auto;
+        margin: 10px auto 18px;
+    }
+
+    .xin-chu-btn {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        margin: 0 auto 40px;
+        margin-bottom: calc(40px + env(safe-area-inset-bottom));
+        padding: 12px 24px;
+        font-size: 0.95rem;
+    }
+
+    /* Nằm ở đầu trang, cuộn theo trang -> không đè lên nút lời chúc khi kéo xuống */
+    .music-btn {
+        position: absolute;
+        top: max(12px, env(safe-area-inset-top));
+        right: max(12px, env(safe-area-inset-right));
+        width: 44px;
+        height: 44px;
+        font-size: 1.3rem;
+    }
+}
+
+/* Màn rất hẹp (iPhone SE đời đầu, Android nhỏ): chữ không bị rớt dòng lẻ */
+@media (max-width: 360px) {
+    .countdown-label {
+        letter-spacing: 1px;
+        font-size: 0.72rem;
+    }
+
+    .card {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}
+
+/* Safari < 14.1 chưa hiểu "gap" trong flexbox (class do script.js thêm vào) */
+.no-flexgap .countdown-container > * {
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+.no-flexgap .year-progress > * + *,
+.no-flexgap .lc-lunar > * + *,
+.no-flexgap .tp-actions > * + * {
+    margin-left: 8px;
+}
+
+.no-flexgap .tz-switch > * + * {
+    margin-left: 3px;
+}
+
+.no-flexgap .lc-rings i + i {
+    margin-left: 70px;
+}
+
+.no-flexgap #lixi-modal > * + *,
+.no-flexgap #thuphap-modal > * + * {
+    margin-top: 18px;
+}
+
+/* Máy yếu (script.js tự bật khi FPS thấp): tắt bớt hiệu ứng CSS tốn sức */
+.fx-lite .card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(24, 18, 60, 0.78);
+}
+
+.fx-lite .music-btn {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(24, 18, 60, 0.7);
+}
+
+.fx-lite #aurora {
+    animation: none;
+}
+
+.fx-lite .sky-lantern,
+.fx-lite .branch {
+    filter: none;
+}
+
+.fx-lite .card-glare {
+    display: none;
+}
+
+.fx-min #aurora,
+.fx-min #sky-lanterns,
+.fx-min .shooting-star {
+    display: none;
+}
+
+.fx-min #starfield i {
+    animation: none;
+}
+
+/* Điện thoại xoay ngang (màn thấp): cuộn thư pháp thu nhỏ vừa chiều cao, nút chuyển sang bên phải */
+@media (max-height: 560px) and (orientation: landscape) {
+    #thuphap-modal {
+        --tp: 0.85;
+        flex-direction: row;
+    }
+
+    .tp-caption {
+        display: none;
+    }
+
+    .tp-actions {
+        flex-direction: column;
+    }
+
+    .no-flexgap #thuphap-modal > * + * {
+        margin-top: 0;
+        margin-left: 18px;
+    }
+
+    .no-flexgap .tp-actions > * + * {
+        margin-left: 0;
+        margin-top: 8px;
+    }
+}
+
+@media (max-height: 440px) and (orientation: landscape) {
+    #thuphap-modal {
+        --tp: 0.76;
+    }
+}
+
+@media (max-height: 370px) and (orientation: landscape) {
+    #thuphap-modal {
+        --tp: 0.68;
+    }
 }
