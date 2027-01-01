@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chúc Mừng Năm Mới 2026</title>
+    <title>Countdown Tết Đinh Mùi 2027</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
         <canvas id="fireworksCanvas"></canvas>
 
         <!-- Music Control Icon Button (Global) -->
-        <button id="musicToggle" class="music-btn">🔊</button>
+        <button id="musicToggle" class="music-btn">🔇</button>
 
         <!-- Stars background -->
         <div class="star"></div>
@@ -45,7 +45,7 @@
                 <div class="lantern-rope"></div>
                 <div class="lantern-top"></div>
                 <div class="lantern-bottom"></div>
-                <span class="lantern-text">2026</span>
+                <span class="lantern-text">2027</span>
             </div>
             <div class="lantern">
                 <div class="lantern-rope"></div>
@@ -56,21 +56,19 @@
         </div>
 
         <div class="card">
+            <!-- Vệt sáng phản chiếu trên kính (theo chuột) -->
+            <div class="card-glare"></div>
+
             <!-- Banh Chung (Floating Top Center) -->
             <div class="decor-center-top">
                 <svg width="100" height="100" viewBox="0 0 120 120" class="banh-chung-svg">
                     <g>
-                        <!-- Shadow -->
                         <ellipse cx="60" cy="110" rx="40" ry="10" fill="rgba(0,0,0,0.3)" />
-                        <!-- Cake Body Animation Group -->
                         <g class="cake-body">
-                            <!-- Leaf wrap -->
                             <rect x="10" y="10" width="100" height="100" rx="15" fill="#2E7D32" stroke="#1B5E20"
                                 stroke-width="2" />
                             <rect x="15" y="15" width="90" height="90" rx="10" fill="none" stroke="#43A047"
                                 stroke-width="2" opacity="0.5" />
-
-                            <!-- Bamboo strings (vertical/horizontal) -->
                             <line x1="10" y1="40" x2="110" y2="40" stroke="#CDDC39" stroke-width="4"
                                 stroke-linecap="round" />
                             <line x1="10" y1="80" x2="110" y2="80" stroke="#CDDC39" stroke-width="4"
@@ -79,8 +77,6 @@
                                 stroke-linecap="round" />
                             <line x1="80" y1="10" x2="80" y2="110" stroke="#CDDC39" stroke-width="4"
                                 stroke-linecap="round" />
-
-                            <!-- Label -->
                             <rect x="35" y="35" width="50" height="50" rx="5" fill="#CDDC39" stroke="#AFB42B"
                                 stroke-width="2" />
                             <text x="60" y="68" font-family="'Dancing Script', cursive" font-size="28" fill="#D84315"
@@ -90,92 +86,103 @@
                 </svg>
             </div>
 
-            <!-- Canh Dao (Peach Blossom) - STRICTLY LEFT EDGE -->
+            <!-- Canh Dao (Peach Blossom) - LEFT EDGE -->
             <div class="branch-decoration branch-left">
                 <svg width="100%" height="100%" viewBox="0 0 150 600" preserveAspectRatio="none"
                     style="overflow: visible;">
                     <g class="branch-sway">
-                        <!-- Main stem from bottom left upwards -->
                         <path class="branch" d="M 0 600 Q 40 400 60 300 T 20 100" />
-                        <!-- Branching out -->
                         <path class="branch" d="M 60 300 Q 80 250 100 200" />
                         <path class="branch" d="M 40 450 Q 70 420 90 380" />
                         <path class="branch" d="M 20 150 Q 50 120 70 80" />
 
-                        <!-- BIGGER Particle Flowers (Pink) -->
                         <circle cx="20" cy="100" r="8" fill="#ff8fb1" class="particle-flower" />
                         <circle cx="70" cy="80" r="6" fill="#ffc1e3" class="particle-flower" />
                         <circle cx="100" cy="200" r="9" fill="#ff8fb1" class="particle-flower" />
                         <circle cx="90" cy="380" r="7" fill="#ffd966" class="particle-flower" />
                         <circle cx="60" cy="300" r="6" fill="#ff8fb1" class="particle-flower" />
 
-                        <!-- Falling Flowers -->
                         <circle cx="100" cy="210" r="5" fill="#ff8fb1" class="flower-falling"
                             style="animation-delay: 1s" />
                         <circle cx="20" cy="110" r="4" fill="#ffc1e3" class="flower-falling"
                             style="animation-delay: 3s" />
 
-                        <!-- Extra subtle particles -->
                         <circle cx="40" cy="200" r="3" fill="#fff" opacity="0.6" class="particle-flower" />
                         <circle cx="80" cy="300" r="3" fill="#fff" opacity="0.6" class="particle-flower" />
                     </g>
                 </svg>
             </div>
 
-            <!-- Canh Mai (Apricot Blossom) - STRICTLY RIGHT EDGE -->
+            <!-- Canh Mai (Apricot Blossom) - RIGHT EDGE -->
             <div class="branch-decoration branch-right">
                 <svg width="100%" height="100%" viewBox="0 0 150 600" preserveAspectRatio="none"
                     style="overflow: visible;">
                     <g class="branch-sway-reverse">
-                        <!-- Main stem from bottom right upwards -->
                         <path class="branch" d="M 150 600 Q 110 400 90 300 T 130 100" />
-                        <!-- Branching out -->
                         <path class="branch" d="M 90 300 Q 70 250 50 200" />
                         <path class="branch" d="M 110 450 Q 80 420 60 380" />
                         <path class="branch" d="M 130 150 Q 100 120 80 80" />
 
-                        <!-- BIGGER Particle Flowers (Yellow) -->
                         <circle cx="130" cy="100" r="8" fill="#ffd966" class="particle-flower" />
                         <circle cx="80" cy="80" r="6" fill="#ffecb3" class="particle-flower" />
                         <circle cx="50" cy="200" r="9" fill="#ffd966" class="particle-flower" />
                         <circle cx="60" cy="380" r="7" fill="#ffc107" class="particle-flower" />
                         <circle cx="90" cy="300" r="6" fill="#ffd966" class="particle-flower" />
 
-                        <!-- Falling Flowers -->
                         <circle cx="50" cy="210" r="5" fill="#ffd966" class="flower-falling"
                             style="animation-delay: 0.5s" />
                         <circle cx="130" cy="110" r="4" fill="#ffecb3" class="flower-falling"
                             style="animation-delay: 2.5s" />
 
-                        <!-- Extra particles -->
                         <circle cx="110" cy="200" r="3" fill="#fff" opacity="0.6" class="particle-flower" />
                         <circle cx="70" cy="300" r="3" fill="#fff" opacity="0.6" class="particle-flower" />
                     </g>
                 </svg>
             </div>
 
-            <!-- New 2026 Style -->
-            <div class="year">2026</div>
+            <!-- 2027 -->
+            <div class="year" id="yearText">2027</div>
 
             <!-- Typing Effect Text -->
             <h2 id="type"></h2>
 
-            <!-- Mascot Section (Floating) -->
-            <div id="mascot" class="mascot-container">
-                <!-- Premium Animated Chibi Horse SVG -->
+            <!-- COUNTDOWN -->
+            <div class="countdown-wrap" id="countdownWrap">
+                <p class="countdown-label">Đếm ngược đến Tết Đinh Mùi</p>
+                <div class="countdown-container">
+                    <div class="time-box"><span class="num" id="days"></span><span>Ngày</span></div>
+                    <div class="time-box"><span class="num" id="hours"></span><span>Giờ</span></div>
+                    <div class="time-box"><span class="num" id="minutes"></span><span>Phút</span></div>
+                    <div class="time-box"><span class="num" id="seconds"></span><span>Giây</span></div>
+                </div>
+                <!-- Thanh tiến trình năm Bính Ngọ -> Đinh Mùi -->
+                <div class="year-progress">
+                    <span class="yp-icon">🐴</span>
+                    <div class="yp-track"><div class="yp-fill" id="ypFill"></div></div>
+                    <span class="yp-icon">🐐</span>
+                </div>
+                <p class="countdown-date"><span id="ypText">Năm Bính Ngọ đã qua 0%</span><br>Giao Thừa · Mùng 1 Tết 06/02/2027<span id="tetTzNote"></span></p>
+            </div>
+
+            <!-- Mascot: Chibi Goat (Năm Đinh Mùi 2027) -->
+            <div id="mascot" class="mascot-container" title="Chạm để nhận lì xì">
+                <div class="mascot-bubble">Chạm nhận lì xì 🧧</div>
                 <svg viewBox="0 0 300 300" class="mascot-image" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                        <!-- Gradients -->
-                        <linearGradient id="bodyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" /> <!-- Gold -->
-                            <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" /> <!-- Orange -->
+                        <linearGradient id="woolGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#F3E2C3;stop-opacity:1" />
                         </linearGradient>
-                        <linearGradient id="maneGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <linearGradient id="hornGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FFE082;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#D4A017;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="scarfGradient" x1="0%" y1="0%" x2="100%" y2="0%">
                             <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
-                            <stop offset="100%" style="stop-color:#FF4757;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#E53935;stop-opacity:1" />
                         </linearGradient>
                         <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
-                            <stop offset="0%" style="stop-color:#FF9AA2;stop-opacity:0.8" />
+                            <stop offset="0%" style="stop-color:#FF9AA2;stop-opacity:0.9" />
                             <stop offset="100%" style="stop-color:#FF9AA2;stop-opacity:0" />
                         </radialGradient>
                         <filter id="softGlow">
@@ -194,81 +201,90 @@
                             dur="20s" repeatCount="indefinite" />
                     </circle>
 
-                    <!-- Group: Entire Horse -->
                     <g transform="translate(0, 10)">
-                        <!-- Tail -->
-                        <path d="M70 180 Q 50 160 60 200 Q 70 230 90 210" fill="url(#maneGradient)" stroke="#C0392B"
-                            stroke-width="2">
+                        <!-- Tail (fluffy) -->
+                        <g>
+                            <circle cx="92" cy="195" r="12" fill="url(#woolGradient)" stroke="#C9A66B" stroke-width="2" />
                             <animateTransform attributeName="transform" type="rotate"
-                                values="0 70 200; 10 70 200; 0 70 200" dur="1s" repeatCount="indefinite" />
-                        </path>
+                                values="0 100 200; 12 100 200; 0 100 200" dur="1s" repeatCount="indefinite" />
+                        </g>
 
-                        <!-- Body -->
+                        <!-- Body (woolly) -->
                         <path d="M100 150 Q 90 240 150 240 Q 210 240 200 150 Q 190 120 150 120 Q 110 120 100 150"
-                            fill="url(#bodyGradient)" stroke="#D35400" stroke-width="3" />
-
-                        <!-- White Belly Patch -->
-                        <ellipse cx="150" cy="200" rx="30" ry="25" fill="#FFF8E1" opacity="0.8" />
+                            fill="url(#woolGradient)" stroke="#C9A66B" stroke-width="3" />
+                        <circle cx="115" cy="225" r="10" fill="#FFFFFF" opacity="0.7" />
+                        <circle cx="185" cy="225" r="10" fill="#FFFFFF" opacity="0.7" />
+                        <ellipse cx="150" cy="200" rx="30" ry="25" fill="#FFF8E1" opacity="0.9" />
 
                         <!-- Head -->
                         <g transform="translate(150, 110)">
-                            <!-- Mane Back -->
-                            <path d="M-40 -40 Q 0 -80 40 -40 L 50 20 Q 0 10 -50 20 Z" fill="url(#maneGradient)"
-                                stroke="#C0392B" stroke-width="2" />
+                            <!-- Curled horns -->
+                            <path d="M-22 -48 C -50 -95, -100 -60, -75 -25 C -62 -8, -42 -22, -52 -38"
+                                fill="none" stroke="url(#hornGradient)" stroke-width="12" stroke-linecap="round" />
+                            <path d="M22 -48 C 50 -95, 100 -60, 75 -25 C 62 -8, 42 -22, 52 -38"
+                                fill="none" stroke="url(#hornGradient)" stroke-width="12" stroke-linecap="round" />
+                            <path d="M-22 -48 C -50 -95, -100 -60, -75 -25" fill="none" stroke="#B8860B"
+                                stroke-width="2" stroke-dasharray="4,6" opacity="0.6" />
+                            <path d="M22 -48 C 50 -95, 100 -60, 75 -25" fill="none" stroke="#B8860B"
+                                stroke-width="2" stroke-dasharray="4,6" opacity="0.6" />
+
+                            <!-- Droopy ears -->
+                            <ellipse cx="-58" cy="-5" rx="22" ry="10" transform="rotate(25 -58 -5)"
+                                fill="url(#woolGradient)" stroke="#C9A66B" stroke-width="3" />
+                            <ellipse cx="58" cy="-5" rx="22" ry="10" transform="rotate(-25 58 -5)"
+                                fill="url(#woolGradient)" stroke="#C9A66B" stroke-width="3" />
+                            <ellipse cx="-58" cy="-4" rx="12" ry="4" transform="rotate(25 -58 -4)" fill="#FFCDD2" />
+                            <ellipse cx="58" cy="-4" rx="12" ry="4" transform="rotate(-25 58 -4)" fill="#FFCDD2" />
 
                             <!-- Face Shape -->
-                            <path d="M-50 0 Q -55 -60 0 -60 Q 55 -60 50 0 Q 55 50 0 60 Q -55 50 -50 0"
-                                fill="url(#bodyGradient)" stroke="#D35400" stroke-width="3" />
+                            <path d="M-45 0 Q -50 -55 0 -55 Q 50 -55 45 0 Q 48 50 0 58 Q -48 50 -45 0"
+                                fill="url(#woolGradient)" stroke="#C9A66B" stroke-width="3" />
 
-                            <!-- Ears -->
-                            <path d="M-30 -50 L -40 -80 L -10 -60 Z" fill="url(#bodyGradient)" stroke="#D35400"
-                                stroke-width="3" />
-                            <path d="M30 -50 L 40 -80 L 10 -60 Z" fill="url(#bodyGradient)" stroke="#D35400"
-                                stroke-width="3" />
-                            <path d="M-30 -50 L -35 -70 L -20 -60 Z" fill="#FFEAA7" />
-                            <path d="M30 -50 L 35 -70 L 20 -60 Z" fill="#FFEAA7" />
+                            <!-- Wool fluff on forehead -->
+                            <circle cx="-18" cy="-50" r="13" fill="#FFFFFF" stroke="#E0CDA9" stroke-width="2" />
+                            <circle cx="18" cy="-50" r="13" fill="#FFFFFF" stroke="#E0CDA9" stroke-width="2" />
+                            <circle cx="0" cy="-58" r="15" fill="#FFFFFF" stroke="#E0CDA9" stroke-width="2" />
 
                             <!-- Eyes (Blinking) -->
-                            <g>
-                                <ellipse cx="-20" cy="-5" rx="8" ry="10" fill="#2D3436" />
-                                <circle cx="-16" cy="-10" r="3" fill="white" />
-                                <animate attributeName="ry" values="10; 1; 10" keyTimes="0; 0.05; 0.1" dur="4s"
+                            <ellipse cx="-18" cy="-5" rx="7" ry="9" fill="#2D3436">
+                                <animate attributeName="ry" values="9; 1; 9; 9" keyTimes="0; 0.04; 0.08; 1" dur="4s"
                                     repeatCount="indefinite" />
-                            </g>
-                            <g>
-                                <ellipse cx="20" cy="-5" rx="8" ry="10" fill="#2D3436" />
-                                <circle cx="24" cy="-10" r="3" fill="white" />
-                                <animate attributeName="ry" values="10; 1; 10" keyTimes="0; 0.05; 0.1" dur="4s"
+                            </ellipse>
+                            <circle cx="-15" cy="-9" r="2.5" fill="white" />
+                            <ellipse cx="18" cy="-5" rx="7" ry="9" fill="#2D3436">
+                                <animate attributeName="ry" values="9; 1; 9; 9" keyTimes="0; 0.04; 0.08; 1" dur="4s"
                                     repeatCount="indefinite" />
-                            </g>
+                            </ellipse>
+                            <circle cx="21" cy="-9" r="2.5" fill="white" />
 
                             <!-- Snout -->
-                            <ellipse cx="0" cy="30" rx="18" ry="12" fill="#FFEAA7" />
-                            <circle cx="-6" cy="30" r="2" fill="#D35400" opacity="0.6" />
-                            <circle cx="6" cy="30" r="2" fill="#D35400" opacity="0.6" />
+                            <ellipse cx="0" cy="28" rx="17" ry="12" fill="#FFE4E1" />
+                            <circle cx="-6" cy="27" r="2" fill="#C0392B" opacity="0.5" />
+                            <circle cx="6" cy="27" r="2" fill="#C0392B" opacity="0.5" />
+                            <path d="M-6 35 Q 0 40 6 35" fill="none" stroke="#C0392B" stroke-width="2"
+                                stroke-linecap="round" opacity="0.7" />
+
+                            <!-- Beard -->
+                            <path d="M-8 55 Q 0 82 8 55 Z" fill="#FFFFFF" stroke="#E0CDA9" stroke-width="2" />
 
                             <!-- Cheeks -->
-                            <circle cx="-35" cy="15" r="8" fill="url(#cheekBlush)" />
-                            <circle cx="35" cy="15" r="8" fill="url(#cheekBlush)" />
-
-                            <!-- Front Mane/Hair -->
-                            <path d="M0 -60 Q 10 -40 20 -50 Q 0 -30 -20 -50 Q -10 -40 0 -60" fill="url(#maneGradient)"
-                                stroke="#C0392B" stroke-width="2" />
-
-                            <!-- Traditional Hat (Khan Dong) -->
-                            <path d="M-55 -30 Q 0 -70 55 -30 L 55 -50 Q 0 -90 -55 -50 Z" fill="#2C3E50" stroke="#F1C40F"
-                                stroke-width="2" />
-                            <path d="M-10 -72 Q 0 -65 10 -72" fill="none" stroke="#F1C40F" stroke-width="2" />
+                            <circle cx="-30" cy="15" r="9" fill="url(#cheekBlush)" />
+                            <circle cx="30" cy="15" r="9" fill="url(#cheekBlush)" />
                         </g>
 
+                        <!-- Red scarf -->
+                        <path d="M112 162 Q 150 182 188 162 L 186 172 Q 150 194 114 172 Z" fill="url(#scarfGradient)"
+                            stroke="#B71C1C" stroke-width="1.5" />
+                        <circle cx="150" cy="180" r="5" fill="#F1C40F" />
+
                         <!-- Arms holding Red Envelope -->
-                        <path d="M120 180 Q 110 210 140 210" fill="none" stroke="url(#bodyGradient)" stroke-width="15"
+                        <path d="M120 185 Q 110 215 140 212" fill="none" stroke="#F3E2C3" stroke-width="15"
                             stroke-linecap="round" />
-                        <path d="M180 180 Q 190 210 160 210" fill="none" stroke="url(#bodyGradient)" stroke-width="15"
+                        <path d="M180 185 Q 190 215 160 212" fill="none" stroke="#F3E2C3" stroke-width="15"
                             stroke-linecap="round" />
 
                         <!-- Red Envelope -->
-                        <g transform="translate(130, 180) rotate(-10)">
+                        <g transform="translate(130, 185) rotate(-10)">
                             <rect x="0" y="0" width="40" height="50" rx="3" fill="#C0392B" stroke="#F1C40F"
                                 stroke-width="2" filter="url(#softGlow)" />
                             <circle cx="20" cy="20" r="12" fill="none" stroke="#F1C40F" stroke-width="1" />
@@ -281,14 +297,13 @@
             </div>
 
             <div class="message-card">
-                <!-- Wishes Buttons -->
                 <div class="wishes">
                     <button class="btn">An Khang</button>
                     <button class="btn">Thịnh Vượng</button>
                     <button class="btn">Vạn Sự</button>
                     <button class="btn">Như Ý</button>
                 </div>
-                <p class="sub-message">Tấn Tài Tấn Lộc - Mã Đáo Thành Công</p>
+                <p class="sub-message">Tam Dương Khai Thái - Vạn Sự Hanh Thông</p>
             </div>
 
             <audio id="bgMusic" loop>
@@ -296,15 +311,104 @@
                 <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
             </audio>
         </div>
+
+        <!-- Lịch bloc: dương lịch + âm lịch hôm nay + chọn giờ VN / giờ máy -->
+        <aside class="lunar-cal" id="lunarCal" aria-label="Lịch hôm nay">
+            <div class="lc-rings"><i></i><i></i></div>
+            <div class="lc-head" id="lcHead"></div>
+            <div class="lc-body">
+                <div class="lc-day" id="lcDay"></div>
+                <div class="lc-weekday" id="lcWeekday"></div>
+                <div class="lc-tag">Âm lịch</div>
+                <div class="lc-lunar">
+                    <span class="lc-lunar-day" id="lcLunarDay"></span>
+                    <span class="lc-lunar-text"><b id="lcLunarMonth"></b><br><span id="lcLunarYear"></span></span>
+                </div>
+                <div class="lc-canchi" id="lcCanChi"></div>
+                <div class="lc-clock" id="lcClock"></div>
+                <div class="tz-switch" id="tzSwitch" hidden>
+                    <button type="button" data-tz="local">Giờ máy</button>
+                    <button type="button" data-tz="vn">Giờ Việt Nam</button>
+                </div>
+                <div class="lc-note" id="lcNote"></div>
+            </div>
+        </aside>
     </div>
+
+    <!-- Lớp hiệu ứng phía trên: pháo hoa chữ, tia lấp lánh, pháo giấy -->
+    <canvas id="fxCanvas"></canvas>
+    <canvas id="confettiCanvas"></canvas>
+    <div id="screen-flash"></div>
+
+    <!-- Final 10 seconds + New Year reveal -->
+    <div id="final-countdown">
+        <div id="final-ring"></div>
+        <div id="final-number"></div>
+        <div id="final-sub"></div>
+    </div>
+
+    <!-- Lì xì: phong bao mở ra với lời chúc ngẫu nhiên -->
+    <div id="lixi-modal">
+        <div class="lixi-envelope">
+            <div class="lixi-letter">
+                <p class="lixi-title">Lộc Xuân Đinh Mùi</p>
+                <p class="lixi-wish" id="lixiWish"></p>
+                <p class="lixi-money" id="lixiMoney"></p>
+            </div>
+            <div class="lixi-front"><span class="lixi-seal">Lộc</span></div>
+            <div class="lixi-flap"></div>
+        </div>
+        <button class="btn lixi-close">Nhận lộc 🧧</button>
+    </div>
+
+    <!-- Xin chữ ông đồ -->
+    <button type="button" class="xin-chu-btn" id="xinChuBtn">🖌️ Xin chữ</button>
+
+    <div id="thuphap-modal">
+        <p class="tp-caption">Ông đồ tặng bạn chữ đầu năm</p>
+        <div class="scroll" id="tpScroll">
+            <div class="scroll-rod"></div>
+            <div class="scroll-paper">
+                <svg class="tp-svg" viewBox="0 0 270 360" aria-hidden="true">
+                    <defs>
+                        <filter id="inkRough" x="-10%" y="-10%" width="120%" height="120%">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="noise" />
+                            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" />
+                        </filter>
+                    </defs>
+                    <rect x="12" y="12" width="246" height="336" rx="4" fill="none" stroke="#b71c1c" stroke-width="1.2" opacity="0.55" />
+                    <rect x="17" y="17" width="236" height="326" rx="3" fill="none" stroke="#b71c1c" stroke-width="0.6" opacity="0.4" />
+                    <text class="tp-top" x="135" y="50" text-anchor="middle">Xuân Đinh Mùi · 2027</text>
+                    <text class="tp-word-stroke" id="tpWordStroke" x="135" y="178" text-anchor="middle" dominant-baseline="middle"></text>
+                    <text class="tp-word-fill" id="tpWordFill" x="135" y="178" text-anchor="middle" dominant-baseline="middle"></text>
+                    <line class="tp-rule" x1="90" y1="258" x2="180" y2="258" stroke="#b71c1c" stroke-opacity="0.5" />
+                    <text class="tp-meaning" id="tpMeaning" x="135" y="284" text-anchor="middle"></text>
+                    <g class="tp-seal">
+                        <rect x="-20" y="-20" width="40" height="40" rx="4" fill="#c62828" filter="url(#inkRough)" />
+                        <text class="tp-seal-text" x="0" y="-3" text-anchor="middle">ĐINH</text>
+                        <text class="tp-seal-text" x="0" y="11" text-anchor="middle">MÙI</text>
+                    </g>
+                </svg>
+            </div>
+            <div class="scroll-rod"></div>
+        </div>
+        <div class="tp-actions">
+            <button type="button" class="btn" id="tpAgain">Xin chữ khác ✍️</button>
+            <button type="button" class="btn" id="tpClose">Đóng</button>
+        </div>
+    </div>
+
     <!-- Welcome Overlay for Autoplay Policy -->
     <div id="welcome-overlay">
         <div class="overlay-content">
-            <h1>2026</h1>
+            <h1>2027</h1>
+            <p class="overlay-subtitle">Tết Đinh Mùi</p>
+            <p class="overlay-timer" id="overlayTimer"></p>
             <p>Chạm bất kỳ đâu để bắt đầu</p>
             <div class="hand-icon">👆</div>
         </div>
     </div>
+    <script src="lunar.js"></script>
     <script src="script.js"></script>
 </body>
 
