@@ -35,6 +35,10 @@ function computeTargets() {
 }
 computeTargets();
 
+// Log lì xì: dán URL Web App của Google Apps Script (kết thúc bằng /exec) vào đây.
+// Để trống thì chỉ ghi ra Console (F12). Cách tạo: xem apps-script/lixi-log.gs
+const LIXI_LOG_URL = 'https://script.google.com/macros/s/AKfycbx0PVOBYP6lCTvCalvi4oZxFi7BNfZWPIwxIV1DO2hz41D9jWHJ7Qk2Ui0h9Zb6g94CPA/exec';
+
 const TEXT_COUNTDOWN = "Xuân Đinh Mùi Sắp Về";
 const TEXT_NEW_YEAR = "Chúc Mừng Năm Mới";
 
@@ -1126,10 +1130,60 @@ const lixiWish = document.getElementById('lixiWish');
 const lixiMoney = document.getElementById('lixiMoney');
 let lixiTimer = null;
 
-function openLixi() {
+// ---- Ghi log mỗi lần mở lì xì (Console + Google Sheets nếu có LIXI_LOG_URL) ----
+function storageGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function storageSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* bộ nhớ bị chặn */ }
+}
+// Mã ngẫu nhiên cho mỗi trình duyệt, để phân biệt người xem (không chứa thông tin cá nhân)
+function visitorId() {
+    let id = storageGet('tetVisitor');
+    if (!id) {
+        id = Math.random().toString(36).slice(2, 10);
+        storageSet('tetVisitor', id);
+    }
+    return id;
+}
+// Tên người nhận qua link: index.html?ten=Lan
+const viewerName = (params.get('ten') || '').trim().slice(0, 50);
+
+function logLixi(amount, wish, source) {
+    const count = (parseInt(storageGet('tetLixiCount'), 10) || 0) + 1;
+    storageSet('tetLixiCount', String(count));
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* trình duyệt cũ */ }
+    const entry = {
+        type: 'lixi',
+        amount,
+        wish,
+        source,
+        count,
+        name: viewerName,
+        visitor: visitorId(),
+        device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Điện thoại' : 'Máy tính',
+        tz
+    };
+    console.info(`[Lì xì] ${viewerName || 'Khách'} mở lần ${count} (${source}): ${formatVND(amount)}`, entry);
+    if (!LIXI_LOG_URL) return;
+    // text/plain + no-cors: gửi thẳng tới Apps Script, không bị chặn CORS
+    fetch(LIXI_LOG_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(entry)
+    }).catch((err) => console.warn('[Lì xì] Không gửi được log:', err));
+}
+
+function openLixi(source = 'khác') {
     if (lixiModal.classList.contains('show')) return;
-    lixiWish.textContent = pick(WISHES);
-    lixiMoney.textContent = `🧧 Lộc: ${formatVND(randomLucky())}`;
+    const wish = pick(WISHES);
+    const amount = randomLucky();
+    lixiWish.textContent = wish;
+    lixiMoney.textContent = `🧧 Lộc: ${formatVND(amount)}`;
+    logLixi(amount, wish, source);
     lixiEnvelope.classList.remove('open');
     lixiModal.classList.add('show');
     clearTimeout(lixiTimer);
@@ -1173,7 +1227,7 @@ function dropLixi() {
         const r = el.getBoundingClientRect();
         sparkleAt(r.left + r.width / 2, r.top + r.height / 2);
         el.remove();
-        openLixi();
+        openLixi('bao rơi');
     });
     el.addEventListener('animationend', (e) => {
         if (e.target === el) el.remove();
@@ -1198,7 +1252,7 @@ mascotEl.addEventListener('click', (e) => {
     e.stopPropagation();
     if (!started) startExperience();
     restartAnim(mascotEl, 'jump');
-    setTimeout(openLixi, 450);
+    setTimeout(() => openLixi('chú dê'), 450);
 });
 mascotEl.addEventListener('animationend', (e) => {
     if (e.animationName === 'goatJump') mascotEl.classList.remove('jump');
